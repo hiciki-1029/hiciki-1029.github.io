@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectedWritings } from '../src/data/selected-writings.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OG_DIR = path.join(ROOT, 'public', 'og');
@@ -60,7 +61,8 @@ for (const { dir, prefix, label } of CONVENTIONS) {
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md'))) {
     const slug = path.basename(f, '.md');
-    note(prefix + slug + '.png', `${label}内容 src/content/${dir}/${slug}.md`);
+    if (dir === 'writing' && !selectedWritings.some(item => item.id === slug)) continue;
+    note(prefix + slug + '-ciki-v1.png', `${label}内容 src/content/${dir}/${slug}.md`);
   }
 }
 

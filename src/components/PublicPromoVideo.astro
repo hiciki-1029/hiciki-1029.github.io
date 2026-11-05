@@ -1,0 +1,44 @@
+<figure class="public-promo" data-public-promo>
+  <div class="promo-frame">
+    <video controls playsinline preload="none" width="1280" height="720"
+      poster="/systems/ai-creation-contest/official-promo-poster.jpg"
+      aria-label="AI 创作大赛公开宣传片，时长约一分三十七秒" data-promo-video>
+      <source src="/systems/ai-creation-contest/official-promo.mp4" type="video/mp4" />
+      你的浏览器暂不支持播放此视频。
+      <a href="/systems/ai-creation-contest/official-promo.mp4">打开宣传片</a>
+    </video>
+    <button type="button" class="promo-play" data-promo-play hidden aria-label="播放 AI 创作大赛公开宣传片">
+      <span aria-hidden="true">▶</span><span>点击播放<span class="promo-duration">1:37</span></span>
+    </button>
+  </div>
+  <figcaption>公司官方渠道已公开的赛事宣传片</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-public-promo]").forEach((figure) => {
+    const video = figure.querySelector<HTMLVideoElement>("[data-promo-video]");
+    const button = figure.querySelector<HTMLButtonElement>("[data-promo-play]");
+    if (!video || !button) return;
+    button.hidden = false;
+    video.addEventListener("play", () => { button.hidden = true; });
+    video.addEventListener("error", () => { button.hidden = true; });
+    button.addEventListener("click", () => {
+      button.hidden = true;
+      video.play().catch(() => {
+        // 原生控制条和文件入口保留，支持不允许脚本播放的浏览器。
+        video.controls = true;
+      });
+    });
+  });
+</script>
+
+<style>
+  .public-promo { margin:28px 0; }
+  .promo-frame { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:var(--r-md); background:var(--paper-2); }
+  video { display:block; width:100%; height:auto; aspect-ratio:16 / 9; }
+  .promo-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:12px; padding:12px 20px; border:1px solid rgba(255,255,255,.5); border-radius:30px; color:#fff; background:rgba(36,27,21,.86); font:inherit; font-size:14px; line-height:1.4; cursor:pointer; min-height:48px; white-space:nowrap; }
+  .promo-play[hidden] { display:none; }
+  .promo-duration { margin-left:10px; font-size:12px; opacity:.8; }
+  figcaption { margin-top:12px; color:var(--muted); font-size:12px; line-height:1.8; text-align:center; }
+  @media(max-width:600px) { .public-promo { margin:24px 0; } .promo-play { padding:10px 16px; } }
+</style>

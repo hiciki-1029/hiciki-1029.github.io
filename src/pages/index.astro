@@ -3,12 +3,19 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PracticeOutline from "../components/PracticeOutline.astro";
 import ReadingShelf from "../components/ReadingShelf.astro";
-const writingOrder = ["a-library-that-can-disagree", "before-building-another-project", "listening-before-questions"];
-const writings = (await getCollection("writing")).filter(w => w.data.public)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() ||
-    (writingOrder.indexOf(a.id) < 0 ? 99 : writingOrder.indexOf(a.id)) -
-    (writingOrder.indexOf(b.id) < 0 ? 99 : writingOrder.indexOf(b.id))).slice(0, 3);
-const kindLabel = { digest: "报告阅读", note: "笔记", retro: "项目复盘", essay: "个人判断" };
+import { selectedWritings } from "../data/selected-writings.mjs";
+const entries = await getCollection("writing");
+// 首页目录引言独立于文章原文与索引页，保持本轮调整范围。
+const homeIntroductions: Record<string, string> = {
+  "a-library-that-can-disagree": "读过的资料，不能直接变成我的判断与经历。",
+  "before-building-another-project": "从任务到试玩和路演，记录一场创作大赛里的选择。",
+  "listening-before-questions": "对方还在说时，我已经开始想下一句该怎么问。",
+};
+const writings = selectedWritings.map(item => {
+  const post = entries.find(w => w.id === item.id && w.data.public);
+  if (!post) throw new Error(`精选文章不可用：${item.id}`);
+  return { ...post, introduction: homeIntroductions[item.id] ?? item.introduction };
+});
 const road = [
   { yr: "2018–2021", co: "爱奇艺", role: "HRBP / 培训 / 组织文化", logo: "/co/iqiyi.svg" },
   { yr: "2021–2022", co: "小红书", role: "人才发展", logo: "/co/xhs.svg" },
@@ -16,13 +23,13 @@ const road = [
 ];
 ---
 
-<BaseLayout description="龚文熙（熙熙 / Ciki），人才与组织发展实践者。我关注 AI 改变工作后，人如何学习、判断、协作和成长；以教练理解人，亲手把支持做成实践。">
+<BaseLayout description="Ciki，人才与组织发展实践者。我关注 AI 改变工作后，人如何学习、判断、协作和成长；以教练理解人，亲手把支持做成实践。">
   <section class="hero-band home-hero">
     <div class="wrap opening">
       <div class="opening-copy">
         <span class="eyebrow"><span class="eb-dot" aria-hidden="true"></span>人才与组织发展 · AI 实践 · 教练</span>
         <h1>让人的成长，<br />有地方<em>发生</em>。</h1>
-        <p class="intro">我是熙熙，现居上海，有十余年组织与人才发展的工作经历。</p>
+        <p class="intro">我是Ciki，现居上海，有十余年组织与人才发展的工作经历。</p>
         <p class="opening-question">AI 正在改变工作。我关心的是：<br /><strong>人如何学习、判断、协作和成长？</strong></p>
         <div class="opening-actions">
           <a class="btn btn-primary" href="#practice">看我的实践 <span aria-hidden="true">↓</span></a>
@@ -31,7 +38,7 @@ const road = [
       </div>
       <figure class="portrait">
         <span class="portrait-caption">HELLO, I'M CIKI</span>
-        <img src="/me/cover-reading-scene.webp" alt="熙熙端着茶坐在窗边，桌上摊着一本书的插画" width="1000" height="1000" fetchpriority="high" decoding="async" />
+        <img src="/me/cover-reading-scene.webp" alt="Ciki端着茶坐在窗边，桌上摊着一本书的插画" width="1000" height="1000" fetchpriority="high" decoding="async" />
         <figcaption>
           <span>关心人的成长，<br />也好奇世界的样子。</span>
           <span class="portrait-tags"><span>人才发展</span><span>AI 实践</span><span>教练</span><span>阅读</span><span>旅行</span></span>
@@ -42,48 +49,46 @@ const road = [
     <div class="wrap opening-foot"><span>理解人 · 设计支持 · 一起创造</span><a href="/resume/">十余年工作经历 ↗</a></div>
   </section>
 
-  <section class="wrap section" id="practice">
+  <section class="wrap section" id="practice" aria-labelledby="ai-exploration">
     <div class="sec-head">
-      <span class="sec-index">01</span><h2>从人的需要出发</h2>
+      <span class="sec-index">01</span><h2 id="ai-exploration">从人的需要出发</h2>
       <span class="hint">在学习、对话与创造中，支持成长</span>
     </div>
-    <div id="ai-exploration"><PracticeOutline /></div>
-    <p class="grid-more"><a href="/systems/">具体实践与工具索引 →</a></p>
+    <div><PracticeOutline /></div>
+    <p class="grid-more practice-more"><a href="/systems/">查看全部实践 →</a></p>
   </section>
 
-  <section class="wrap section writing-section">
-    <div class="sec-head"><span class="sec-index">02</span><h2>一些思考</h2></div>
-    <div class="journal-grid">
-      {writings.map((w, i) => <a class:list={["journal", { "journal-first": i === 0 }]} href={`/writing/${w.id}/`}>
-        <span class="journal-meta">{w.data.reviewNote ? "共创待审" : kindLabel[w.data.kind]} · {w.data.date.toLocaleDateString("zh-CN", {year:"numeric", month:"long"})}</span>
-        <h3>{w.data.title}</h3><p>{w.data.summary}</p><span class="journal-arrow">读这篇 →</span>
-      </a>)}
-    </div>
-    <p class="grid-more"><a href="/writing/">更多思考 →</a></p>
+  <section class="wrap section writing-section" id="thoughts" aria-labelledby="thoughts-title">
+    <div class="sec-head"><span class="sec-index">02</span><h2 id="thoughts-title">一些思考</h2></div>
+    <ul class="journal-grid" aria-label="三篇思考">
+      {writings.map(w => <li><a class="journal" href={`/writing/${w.id}/`}>
+        <h3>{w.data.title}</h3><p>{w.introduction}</p>
+        <span class="journal-arrow" aria-hidden="true">↗</span>
+      </a></li>)}
+    </ul>
   </section>
 
-  <section class="wrap section" id="reading">
-    <div class="sec-head"><span class="sec-index">03</span><h2>书里，也有我关心的事</h2><span class="hint">近两年的阅读，留下的一些想法</span></div>
-    <ReadingShelf showIntro={false} />
-    <p class="grid-more"><a href="/about/#reading">再翻几本 →</a></p>
+  <section class="wrap section" id="reading" aria-labelledby="reading-title">
+    <div class="sec-head"><span class="sec-index">03</span><h2 id="reading-title">最近读的书</h2></div>
+    <ReadingShelf />
   </section>
 
-  <section class="wrap section background-section">
-    <div class="sec-head career-head"><span class="sec-index">04</span><h2>工作经历</h2><a href="/resume/">完整经历与认证 →</a></div>
+  <section class="wrap section background-section" id="experience" aria-labelledby="experience-title">
+    <div class="sec-head career-head"><span class="sec-index">04</span><h2 id="experience-title">工作经历</h2><a href="/resume/">完整经历与认证 →</a></div>
     <div class="career-strip">
       {road.map(r => <div class="career-stop"><img src={r.logo} alt={r.co} width="48" height="48" loading="lazy" /><div><span>{r.yr}</span><h3>{r.co}</h3><p>{r.role}</p></div></div>)}
     </div>
   </section>
 
-  <section class="wrap section contact-section" id="contact">
+  <section class="wrap section contact-section" id="contact" aria-labelledby="contact-title">
     <div class="invitation">
       <div class="invitation-copy">
-        <span class="small-label">LET'S TALK</span><h2><span>聊聊工作，</span><wbr /><span>也聊聊生活。</span></h2>
+        <span class="small-label">LET'S TALK</span><h2 id="contact-title"><span>聊聊工作，</span><wbr /><span>也聊聊生活。</span></h2>
         <div class="invite-topics"><span>同行交流</span><span>项目合作</span><span>教练对话</span><span>职业机会</span></div>
-        <button class="btn btn-primary" type="button" data-contact>联系熙熙 →</button>
+        <button class="btn btn-primary" type="button" data-contact>联系 Ciki →</button>
       </div>
       <figure class="invitation-side">
-        <img src="/me/pose-listen-cutout.webp" alt="熙熙专注倾听的卡通形象" width="800" height="800" loading="lazy" decoding="async" />
+        <img src="/me/pose-listen-cutout.webp" alt="Ciki专注倾听的卡通形象" width="800" height="800" loading="lazy" decoding="async" />
       </figure>
     </div>
   </section>
@@ -108,17 +113,17 @@ const road = [
   .portrait-tags > span { padding:3px 9px; border:1px solid var(--line); border-radius:20px; background:var(--paper-2); }
   .portrait a { display:inline-block; margin-top:14px; font-size:13px; }
   .opening-foot { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-top:1px solid var(--line-strong); color:var(--muted); font-size:13px; }
-  #practice { scroll-margin-top:95px; }
-  #ai-exploration { scroll-margin-top:95px; }
-  .journal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
-  .journal { display:flex; flex-direction:column; padding:22px 0 0; color:var(--ink); text-decoration:none; border-top:1px solid var(--line-strong); }
-  .journal h3, .journal-arrow { transition:color .18s, transform .18s; }
-  .journal:hover h3 { color:var(--ochre-deep); }
-  .journal:hover .journal-arrow { transform:translateX(4px); }
-  .journal-meta { font-size:11px; color:var(--ochre-deep); }
-  .journal h3 { font-family:var(--serif); font-size:22px; line-height:1.55; margin:16px 0 14px; }
-  .journal p { font-size:14px; color:var(--muted); line-height:1.8; }
-  .journal-arrow { margin-top:auto; padding-top:24px; font-size:13px; color:var(--ochre-deep); }
+  #practice { scroll-margin-top:calc(var(--site-header-height, 76px) + 16px); }
+  #ai-exploration { scroll-margin-top:calc(var(--site-header-height, 76px) + 16px); }
+  .practice-more { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); }
+  .writing-section .sec-head { margin-bottom:16px; }
+  .journal-grid { list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong); }
+  .journal-grid > li { margin:0; padding:0; border-bottom:1px solid var(--line); }
+  .journal { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 20px; align-items:center; gap:20px; min-height:72px; padding:16px 0; color:var(--ink); text-decoration:none; }
+  .journal h3 { font-family:var(--serif); font-size:20px; line-height:1.6; margin:0; font-weight:600; text-wrap:pretty; transition:color .18s; }
+  .journal p { margin:0; font-size:14px; color:var(--muted); line-height:1.75; }
+  .journal-arrow { justify-self:end; font-family:var(--sans); font-size:17px; color:var(--muted); }
+  .journal:hover h3, .journal:hover .journal-arrow { color:var(--ochre-deep); }
   .career-head > a { margin-left:auto; font-size:13px; }
   .career-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; padding-top:24px; border-top:1px solid var(--line-strong); }
   .career-stop { display:flex; align-items:center; gap:16px; }
@@ -139,7 +144,6 @@ const road = [
     .opening { gap:28px; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
     .portrait img { height:300px; }
     .portrait figcaption { font-size:17px; }
-    .journal-grid { gap:24px; }
     .career-strip { gap:18px; }
     .invitation { padding:32px; }
     .invitation-copy { max-width:64%; }
@@ -150,14 +154,16 @@ const road = [
     .opening { grid-template-columns:1fr; gap:28px; padding:30px 0 24px; }
     .portrait { max-width:440px; }
     .portrait img { height:290px; }
-    .journal-grid { grid-template-columns:1fr; gap:28px; }
-    .journal { padding-top:18px; }
-    .journal h3 { font-size:23px; margin-top:12px; }
-    .journal-arrow { padding-top:18px; }
+    .journal { grid-template-columns:minmax(0,1fr) 18px; gap:5px 14px; padding:14px 0; min-height:0; }
+    .journal h3 { grid-column:1; grid-row:1; font-size:18px; line-height:1.6; }
+    .journal p { grid-column:1; grid-row:2; font-size:13px; line-height:1.75; }
+    .journal-arrow { grid-column:2; grid-row:1 / 3; align-self:center; font-size:16px; }
   }
   @media(max-width:560px) {
     .section { padding-top:48px; }
     .sec-head { margin-bottom:24px; }
+    .writing-section .sec-head { margin-bottom:12px; }
+    .journal h3 { font-size:17px; }
     .opening { padding:28px 0 24px; gap:22px; }
     .opening h1 { font-size:40px; margin:20px 0 18px; }
     .opening-question { font-size:17px; margin-top:12px; }
@@ -183,8 +189,7 @@ const road = [
     .sec-head .hint { width:100%; }
   }
   @media(prefers-reduced-motion:reduce) {
-    .journal h3, .journal-arrow { transition:none; }
-    .journal:hover .journal-arrow { transform:none; }
+    .journal h3 { transition:none; }
   }
 </style>
 

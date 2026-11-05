@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Crumb from "./Crumb.astro";
+import ProjectConnect from "./ProjectConnect.astro";
+import PublicPromoVideo from "./PublicPromoVideo.astro";
+import "../styles/compact-case.css";
+interface Props { sys: CollectionEntry<"systems">; }
+const { sys } = Astro.props;
+---
+<section class="narrow compact-head">
+  <Crumb parent={{ href:"/systems/", label:"全部实践" }} />
+  <h1>{sys.data.title}</h1>
+  <p class="compact-lead">{sys.data.tagline}</p>
+</section>
+<article class="narrow compact-case">
+  <div class="compact-copy"><slot /></div>
+  <PublicPromoVideo />
+  <ProjectConnect />
+  <div class="compact-back"><a href="/systems/">← 全部实践</a><a href="/">回到首页 →</a></div>
+</article>

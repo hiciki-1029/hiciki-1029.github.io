@@ -15,14 +15,14 @@ interface Props {
 }
 const {
   title,
-  description = "龚文熙（熙熙 / Ciki），组织与人才发展实践者，记录人才培养、AI 实践、教练学习与阅读生活。",
-  image = "/og/site.png",
-  imageAlt = "熙熙 Ciki · 组织与人才发展 × AI 实践 × ICF 认证教练",
+  description = "Ciki，组织与人才发展实践者，记录人才培养、AI 实践、教练学习与阅读生活。",
+  image = "/og/site-ciki-v1.png",
+  imageAlt = "Ciki · 组织与人才发展 × AI 实践 × ICF 认证教练",
   jsonLd,
 } = Astro.props;
 const SITE = "https://www.hiciki.me";
 const site = (Astro.site ?? SITE).toString().replace(/\/+$/, "");
-const fullTitle = title ? `${title} · 熙熙 Ciki` : "熙熙 Ciki · 人才发展、AI 与人的成长";
+const fullTitle = title ? `${title} · Ciki` : "Ciki · 人才发展、AI 与人的成长";
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE);
 const ogImage = new URL(image, Astro.site ?? SITE);
 
@@ -30,8 +30,7 @@ const jsonLdGraph = [
   {
     "@type": "Person",
     "@id": `${site}/#person`,
-    name: "龚文熙",
-    alternateName: ["熙熙", "Ciki", "嘻嘻是熙熙"],
+    name: "Ciki",
     url: `${site}/`,
     image: `${site}/me/avatar.jpg`,
     jobTitle: "组织与人才发展",
@@ -45,7 +44,7 @@ const jsonLdGraph = [
     "@type": "WebSite",
     "@id": `${site}/#website`,
     url: `${site}/`,
-    name: "熙熙 Ciki",
+    name: "Ciki",
     inLanguage: "zh-CN",
     publisher: { "@id": `${site}/#person` },
     author: { "@id": `${site}/#person` },
@@ -60,12 +59,12 @@ const jsonLdGraph = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="author" content="龚文熙 Ciki" />
+    <meta name="author" content="Ciki" />
     <meta name="theme-color" content="#faf8f4" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="熙熙 Ciki" />
+    <meta property="og:site_name" content="Ciki" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="zh_CN" />
@@ -104,13 +103,13 @@ const jsonLdGraph = [
 
     <!-- 联系弹窗：任何带 data-contact 的元素点击后打开 -->
     <div class="contact-overlay" id="contactModal" aria-hidden="true">
-      <div class="contact-card" role="dialog" aria-modal="true" aria-label="联系熙熙">
+      <div class="contact-card" role="dialog" aria-modal="true" aria-label="联系 Ciki">
         <button class="contact-x" type="button" data-contact-close aria-label="关闭">✕</button>
-        <h3>联系熙熙</h3>
+        <h3>联系 Ciki</h3>
         <p class="contact-sub">聊工作、阅读和生活，交流想法，或认识一下，都欢迎。也期待合适的合作和职业机会。</p>
         <div class="contact-grid">
           <div class="contact-wechat">
-            <img src="/me/wechat-qr.png" width="132" height="132" alt="熙熙的微信二维码，扫码加好友" loading="lazy" />
+            <img src="/me/wechat-qr.png" width="132" height="132" alt="Ciki 的微信二维码，扫码加好友" loading="lazy" />
             <span>扫码，或保存图片后识别</span>
           </div>
           <div class="contact-mail">

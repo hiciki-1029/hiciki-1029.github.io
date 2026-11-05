@@ -1,22 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Crumb from "../components/Crumb.astro";
-import ReadingShelf from "../components/ReadingShelf.astro";
+import FeaturedReadingShelf from "../components/FeaturedReadingShelf.astro";
 import SectionMark from "../components/SectionMark.astro";
 ---
 
-<BaseLayout
+<BaseLayout image="/og/about-ciki-v1.png"
   title="关于我"
-  description="认识熙熙的工作经历、AI 实践、教练学习，以及工作之外的阅读与生活。"
+  description="认识Ciki的工作经历、AI 实践、教练学习，以及工作之外的阅读与生活。"
 >
   <div class="narrow" style="padding-top:clamp(28px,5vw,48px);">
     <Crumb current="关于我" />
   </div>
   <section class="narrow about-head">
-    <img class="about-avatar" src="/me/avatar.jpg" alt="熙熙（Ciki）的卡通形象" width="132" height="132" />
+    <img class="about-avatar" src="/me/avatar.jpg" alt="Ciki的卡通形象" width="132" height="132" />
     <div>
       <span class="eyebrow">ABOUT · 关于我</span>
-      <h1>我是熙熙。</h1>
+      <h1>我是Ciki。</h1>
       <p class="sub">在组织与人才发展领域工作了十余年，现居上海。</p>
     </div>
   </section>
@@ -73,7 +73,7 @@ import SectionMark from "../components/SectionMark.astro";
 
     <section class="about-reading" id="reading" aria-labelledby="reading-title">
       <h2 class="akw" id="reading-title"><SectionMark kind="book" />留下过想法的几本书</h2>
-      <ReadingShelf full showIntro={false} />
+      <FeaturedReadingShelf />
     </section>
 
     <div class="wx-card">
@@ -82,7 +82,7 @@ import SectionMark from "../components/SectionMark.astro";
         <svg class="wxc-wave" viewBox="0 0 58 11" width="58" height="11" fill="none" aria-hidden="true">
           <path d="M2 6 q4.5 -5 9 0 t9 0 t9 0 t9 0 t9 0 t9 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
         </svg>
-        <div class="wxc-name">熙熙 <span class="wxc-en">Ciki</span></div>
+        <div class="wxc-name">Ciki</div>
         <div class="wxc-topics">教练对话 · 人才发展 · AI 实践</div>
         <p class="wxc-note">欢迎同行交流，也期待合适的合作和职业机会。加我时，简单说说来意就好。</p>
         <span class="wxc-arows" aria-hidden="true">››››››</span>
@@ -90,7 +90,7 @@ import SectionMark from "../components/SectionMark.astro";
       <span class="wxc-sep" aria-hidden="true"></span>
       <div class="wxc-right">
         <div class="wxc-qr">
-          <img src="/me/wechat-qr.png" alt="熙熙的微信二维码，扫码加好友" width="150" height="150" loading="eager" decoding="async" />
+          <img src="/me/wechat-qr.png" alt="Ciki的微信二维码，扫码加好友" width="150" height="150" loading="eager" decoding="async" />
         </div>
         <div class="wxc-cap">微信扫码加好友</div>
       </div>
@@ -108,7 +108,7 @@ import SectionMark from "../components/SectionMark.astro";
   .about-prose { margin-top: 30px; }
   .about-prose strong { color: var(--ink); font-weight: 600; }
   .about-prose a .lnk-arrow { color: var(--ochre-soft); font-size: 0.92em; }
-  #reading, #ai { scroll-margin-top:95px; }
+  #reading, #ai { scroll-margin-top:calc(var(--site-header-height, 76px) + 16px); }
   .about-reading { margin:36px 0; }
   /* 微信 · 票根名片：左信息 / 虚线 / 右二维码，装订孔 + 右上折角 + 贴纸厚度 */
   .wx-card {

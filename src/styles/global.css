@@ -79,7 +79,7 @@ a {
 }
 a:hover { text-decoration-color: var(--ochre); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ochre); outline-offset: 4px; }
-section[id], h2[id] { scroll-margin-top: 100px; }
+section[id], h2[id] { scroll-margin-top: calc(var(--site-header-height, 76px) + 16px); }
 .case-question { display:block; color:var(--ochre-deep); font-size:12px; font-weight:600; margin-bottom:10px; }
 
 /* 默认标题用无衬线，靠字号/字重拉开层级；衬线只在 .hero h1 / .brand / blockquote 单独点名 */
@@ -128,18 +128,6 @@ p { margin: 0; }
   color: #fbf9f5; background: var(--ink); border-color: var(--ink);
   box-shadow: 0 1px 3px rgba(33,29,25,.22);
 }
-/* 重点入口：最具差异化的 AI 实践，用陶土色轻描边常驻提示 */
-.site-nav a.nav-key {
-  color: var(--ochre); font-weight: 600;
-  border-color: color-mix(in srgb, var(--ochre) 34%, transparent);
-  background: rgba(184, 73, 42, 0.06);
-}
-.site-nav a.nav-key:hover { color: var(--ochre); border-color: var(--ochre); background: rgba(184, 73, 42, 0.10); }
-.site-nav a.nav-key[aria-current="page"] {
-  color: #fbf9f5; background: var(--ochre); border-color: var(--ochre);
-  box-shadow: 0 1px 3px rgba(184,73,42,.28);
-}
-
 /* ---------- Hero（品牌色场域，更强首屏） ---------- */
 .hero-band {
   position: relative; isolation: isolate; overflow: hidden;
@@ -579,6 +567,9 @@ p { margin: 0; }
 .contact-overlay.open { display: flex; }
 .contact-card {
   position: relative; width: min(464px, 100%);
+  max-height: calc(100vh - 44px);
+  max-height: calc(100dvh - 44px);
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--card); border: 1px solid var(--line); border-radius: 20px;
   padding: 28px 28px 26px; box-shadow: 0 24px 60px -20px rgba(36,27,21,.4);
   animation: contact-pop 220ms ease;

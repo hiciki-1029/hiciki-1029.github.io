@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname;
 const nav = [
-  { href: "/systems/", label: "实践", key: true },
+  { href: "/systems/", label: "实践" },
   { href: "/writing/", label: "思考" },
   { href: "/about/", label: "关于我" },
   { href: "/resume/", label: "工作经历" },
@@ -12,16 +12,15 @@ const isActive = (href: string) =>
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="熙熙 · 回到首页">
+    <a class="brand" href="/" aria-label="Ciki · 回到首页">
       <img class="brand-mark" src="/favicon.svg" alt="" width="30" height="30" />
-      熙熙<span class="en">Ciki 的小宇宙</span>
+      Ciki<span class="en">的小宇宙</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       {
         nav.map((n) => (
           <a
             href={n.href}
-            class={n.key ? "nav-key" : undefined}
             aria-current={isActive(n.href) ? "page" : undefined}
           >
             {n.label}
@@ -31,3 +30,15 @@ const isActive = (href: string) =>
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (header) {
+    const updateAnchorOffset = () => {
+      document.documentElement.style.setProperty("--site-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    updateAnchorOffset();
+    if ("ResizeObserver" in window) new ResizeObserver(updateAnchorOffset).observe(header);
+    else window.addEventListener("resize", updateAnchorOffset, { passive: true });
+  }
+</script>

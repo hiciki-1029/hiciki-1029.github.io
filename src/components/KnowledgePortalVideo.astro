@@ -1,0 +1,39 @@
+<figure class="portal-demo" data-portal-demo>
+  <div class="portal-frame">
+    <video controls playsinline preload="none" width="1440" height="900"
+      poster="/systems/knowledge-portal/knowledge-portal-demo-poster.jpg"
+      aria-label="个人知识门户真实演示，约42秒，无声，私人记录已遮蔽" data-portal-video>
+      <source src="/systems/knowledge-portal/knowledge-portal-demo.mp4" type="video/mp4" />
+      你的浏览器暂不支持播放此视频。
+      <a href="/systems/knowledge-portal/knowledge-portal-demo.mp4">打开知识门户演示</a>
+    </video>
+    <button type="button" class="portal-play" data-portal-play hidden aria-label="播放个人知识门户演示">
+      <span aria-hidden="true">▶</span><span>点击播放<span class="portal-duration">0:42 · 无声</span></span>
+    </button>
+  </div>
+  <figcaption>个人知识门户实录，私人记录已遮蔽。仅演示已实现的门户。</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-portal-demo]").forEach((figure) => {
+    const video = figure.querySelector<HTMLVideoElement>("[data-portal-video]");
+    const button = figure.querySelector<HTMLButtonElement>("[data-portal-play]");
+    if (!video || !button) return;
+    button.hidden = false;
+    video.addEventListener("play", () => { button.hidden = true; });
+    video.addEventListener("error", () => { button.hidden = true; });
+    button.addEventListener("click", () => {
+      button.hidden = true;
+      video.play().catch(() => { video.controls = true; });
+    });
+  });
+</script>
+<style>
+  .portal-demo { margin:28px 0; }
+  .portal-frame { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:var(--r-md); background:var(--paper-2); }
+  video { display:block; width:100%; height:auto; aspect-ratio:8 / 5; }
+  .portal-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:12px; padding:12px 20px; border:1px solid rgba(255,255,255,.5); border-radius:30px; color:#fff; background:rgba(36,27,21,.86); font:inherit; font-size:14px; line-height:1.4; cursor:pointer; min-height:48px; white-space:nowrap; }
+  .portal-play[hidden] { display:none; }
+  .portal-duration { margin-left:10px; font-size:12px; opacity:.8; }
+  figcaption { margin-top:12px; color:var(--muted); font-size:12px; line-height:1.8; text-align:center; }
+  @media(max-width:600px) { .portal-demo { margin:24px 0; } .portal-play { padding:10px 16px; } }
+</style>

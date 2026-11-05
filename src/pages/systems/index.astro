@@ -7,9 +7,9 @@ import SectionMark from "../../components/SectionMark.astro";
 const systems = (await getCollection("systems")).sort((a,b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout
+<BaseLayout image="/og/practices-ciki-v1.png"
   title="实践"
-  description="熙熙的八项 AI 实践与探索，从新人培养、关键对话与知识库，到在线测评、研究助手、工作自动化和团队共创。"
+  description="Ciki的八项 AI 实践与探索，从新人培养、关键对话与知识库，到在线测评、研究助手、工作自动化和团队共创。"
 >
   <section class="wrap page-head">
     <Crumb current="实践" />

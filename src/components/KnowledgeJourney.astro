@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Crumb from "./Crumb.astro";
+import ProjectConnect from "./ProjectConnect.astro";
+import KnowledgePortalVideo from "./KnowledgePortalVideo.astro";
+import "../styles/compact-case.css";
+interface Props { sys: CollectionEntry<"systems">; }
+const { sys } = Astro.props;
+---
+<section class="narrow compact-head">
+  <Crumb parent={{ href:"/systems/", label:"全部实践" }} />
+  <h1>从个人知识库<br />到数字分身</h1>
+  <p class="compact-lead">{sys.data.tagline}</p>
+</section>
+<article class="narrow compact-case">
+  <div class="compact-copy"><slot /></div>
+  <KnowledgePortalVideo />
+  <p class="compact-reading"><a href="/writing/a-library-that-can-disagree/" aria-label="延伸阅读：知识库里的东西，怎样才算是我的？">读一篇相关思考 ↗</a></p>
+  <ProjectConnect />
+  <div class="compact-back"><a href="/systems/">← 全部实践</a><a href="/">回到首页 →</a></div>
+</article>
