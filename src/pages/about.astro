@@ -1,4 +1,5 @@
 ---
+import WeChat from "../components/WeChat.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Crumb from "../components/Crumb.astro";
 import FeaturedReadingShelf from "../components/FeaturedReadingShelf.astro";
@@ -89,10 +90,8 @@ import SectionMark from "../components/SectionMark.astro";
       </div>
       <span class="wxc-sep" aria-hidden="true"></span>
       <div class="wxc-right">
-        <div class="wxc-qr">
-          <img src="/me/wechat-qr.png" alt="Ciki的微信二维码，扫码加好友" width="150" height="150" loading="eager" decoding="async" />
-        </div>
-        <div class="wxc-cap">微信扫码加好友</div>
+        <WeChat />
+        <div class="wxc-cap">在微信中搜索添加</div>
       </div>
     </div>
   </article>
@@ -110,7 +109,7 @@ import SectionMark from "../components/SectionMark.astro";
   .about-prose a .lnk-arrow { color: var(--ochre-soft); font-size: 0.92em; }
   #reading, #ai { scroll-margin-top:calc(var(--site-header-height, 76px) + 16px); }
   .about-reading { margin:36px 0; }
-  /* 微信 · 票根名片：左信息 / 虚线 / 右二维码，装订孔 + 右上折角 + 贴纸厚度 */
+  /* 微信 · 票根名片：左信息 / 虚线 / 右微信号，装订孔 + 右上折角 + 贴纸厚度 */
   .wx-card {
     position: relative; display: flex; align-items: stretch; gap: 24px;
     margin-top: 24px; padding: 28px 28px; overflow: hidden;
@@ -141,8 +140,6 @@ import SectionMark from "../components/SectionMark.astro";
   .wxc-arows { color: var(--ochre-soft); font-size: 15px; font-weight: 600; letter-spacing: 0.16em; user-select: none; }
   .wxc-sep { flex: none; width: 0; align-self: stretch; margin: 2px 0; border-left: 1.5px dashed var(--line-strong); }
   .wxc-right { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .wxc-qr { background: #fff; padding: 10px; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-soft); }
-  .wxc-qr img { display: block; width: 148px; height: 148px; }
   .wxc-cap { font-size: 12.5px; color: var(--muted); letter-spacing: 0.05em; }
   .akw {
     display: flex; align-items: center; gap: 12px;
@@ -190,6 +187,5 @@ import SectionMark from "../components/SectionMark.astro";
     .wxc-topics { align-self: center; }
     .wxc-note { margin-left: auto; margin-right: auto; }
     .wxc-sep { width: 100%; height: 0; border-left: 0; border-top: 1.5px dashed var(--line-strong); margin: 2px 0; }
-    .wxc-qr img { width: 150px; height: 150px; }
   }
 </style>

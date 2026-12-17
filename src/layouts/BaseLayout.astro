@@ -1,4 +1,5 @@
 ---
+import WeChat from "../components/WeChat.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -108,10 +109,7 @@ const jsonLdGraph = [
         <h3>联系 Ciki</h3>
         <p class="contact-sub">聊工作、阅读和生活，交流想法，或认识一下，都欢迎。也期待合适的合作和职业机会。</p>
         <div class="contact-grid">
-          <div class="contact-wechat">
-            <img src="/me/wechat-qr.png" width="132" height="132" alt="Ciki 的微信二维码，扫码加好友" loading="lazy" />
-            <span>扫码，或保存图片后识别</span>
-          </div>
+          <WeChat />
           <div class="contact-mail">
             <div class="cm-label">邮箱</div>
             <button class="cm-copy" type="button" data-copy="gongwenxi912@outlook.com">
@@ -187,8 +185,7 @@ const jsonLdGraph = [
               else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
           });
-          var copyBtn = modal.querySelector("[data-copy]");
-          if (copyBtn) {
+          document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
             copyBtn.addEventListener("click", function () {
               var text = copyBtn.getAttribute("data-copy") || "";
               var tag = copyBtn.querySelector(".cm-btn");
@@ -209,12 +206,12 @@ const jsonLdGraph = [
                 document.body.appendChild(ta); ta.select();
                 try {
                   if (document.execCommand("copy")) done();
-                  else if (tag) tag.textContent = "请直接写邮件";
-                } catch (err) { if (tag) tag.textContent = "请直接写邮件"; }
+                  else if (tag) tag.textContent = "请手动复制";
+                } catch (err) { if (tag) tag.textContent = "请手动复制"; }
                 document.body.removeChild(ta);
               }
             });
-          }
+          });
         } catch (err) {}
       })();
     </script>

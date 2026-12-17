@@ -583,13 +583,8 @@ p { margin: 0; }
 .contact-x:hover { background: var(--paper-3); }
 .contact-card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 600; }
 .contact-sub { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-.contact-grid { display: flex; gap: 22px; align-items: center; }
-.contact-wechat { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.contact-wechat img {
-  width: 124px; height: 124px; border-radius: 14px; background: #fff; padding: 8px;
-  border: 1px solid var(--line);
-}
-.contact-wechat span { font-size: 12.5px; color: var(--muted); }
+.contact-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.contact-wechat { min-width: 0; width: 100%; }
 .contact-mail { min-width: 0; flex: 1; }
 .cm-label { font-size: 12.5px; color: var(--sage); letter-spacing: .04em; margin-bottom: 8px; }
 .cm-copy {
@@ -598,7 +593,7 @@ p { margin: 0; }
   padding: 10px 12px; cursor: pointer; transition: border-color 140ms ease, background 140ms ease;
 }
 .cm-copy:hover { border-color: var(--ochre-soft); }
-.cm-addr { font-size: 12.5px; color: var(--ink); white-space: nowrap; flex: 1; font-family: var(--sans); }
+.cm-addr { font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; user-select: text; flex: 1; font-family: var(--sans); }
 .cm-btn { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ochre); }
 .cm-copy.copied { border-color: var(--ochre); background: var(--clay-tint); }
 .cm-direct { display: inline-block; margin-top: 12px; font-size: 13.5px; color: var(--ochre); text-decoration: none; font-weight: 600; }
@@ -606,8 +601,6 @@ p { margin: 0; }
 .cm-note { margin-top: 14px; font-size: 12.5px; color: var(--sage); }
 @media (max-width: 480px) {
   .contact-card { padding: 24px 20px 22px; }
-  .contact-grid { flex-direction: column; gap: 18px; }
-  .contact-wechat img { width: 150px; height: 150px; }
 }
 
 /* ---------- 动效：克制的滚动渐入 ---------- */
