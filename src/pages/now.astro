@@ -12,23 +12,35 @@ const writings = (await getCollection("writing"))
 
 <BaseLayout image="/og/now-ciki-v1.png"
   title="近况"
-  description="Ciki现在正在做的事：关键对话 Lab、团队 AI 化与持续的前沿研究。/now 页面保持更新。"
+  description="最近，我给自己做了一个力量训练小程序「好好举」，也把关键对话 Lab 的个人版开源了。"
 >
   <section class="narrow page-head">
     <Crumb current="近况" />
     <span class="eyebrow">NOW · 近况</span>
     <h1>最近，我在忙这几件事</h1>
     <p class="sub">
-      一份阶段记录。更新于 2026 年 10 月 14 日；下面的产品进度依据 10 月 10 日的记录整理。
+      更新于 2026 年 12 月 17 日
     </p>
   </section>
 
   <article class="narrow prose now-journal">
+    <section class="journal-entry" id="lift-kindly">
+      <h2><SectionMark kind="craft" />好好举，一个人也会练</h2>
+      <div class="lift">
+        <div>
+          <p>私教课上了不少，可一个人走进健身房，我还是会犯难。今天练什么？上次用的哑铃，一只到底是几公斤？</p>
+          <p>于是我给自己做了个微信小程序，叫「好好举」。看看今天有多少时间、手边有什么器械，排一组训练。练完顺手记下来，下次就不用靠猜了。</p>
+        </div>
+        <video controls playsinline preload="none" width="900" height="1600"
+          poster="/lift-kindly/intro.jpg" src="/lift-kindly/intro.mp4" aria-label="好好举小程序介绍，约 56 秒">
+          <a href="/lift-kindly/intro.mp4">观看好好举介绍视频</a>
+        </video>
+      </div>
+      <p class="next">「好好举」是个开始。接下来，我还会继续做「好好」系列的小产品，敬请期待。</p>
+    </section>
     <section class="journal-entry">
-    <h2><SectionMark kind="craft" />在打磨的产品</h2>
-    <p>
-      最近在调整关键对话 Lab 的体验：让开场更简单、更快进入练习，用短局与迷你复盘降低使用负担。它仍在打磨中；流程能跑通之后，还需要看真实使用者是否获得帮助。
-    </p>
+      <h2><SectionMark kind="people" />把关键对话 Lab 开源了</h2>
+      <p>有些话，真到开口时才知道难在哪儿。我把<a href="/systems/critical-conversation-lab/">关键对话 Lab</a> 整理成了<a href="https://github.com/hiciki-1029/critical-conversation-lab-public">个人开源版</a>。可以挑一个虚构场景，先试着说一遍，再回看自己说过的话，想想下一次哪一句可以换个说法。</p>
     </section>
     <section class="journal-entry">
     <h2><SectionMark kind="people" />在推动的组织变化</h2>
@@ -53,6 +65,15 @@ const writings = (await getCollection("writing"))
 </BaseLayout>
 
 <style>
+ .lift { display:grid; grid-template-columns:1fr min(40%, 218px); gap:24px; align-items:center; }
+ .lift video { width:100%; height:auto; display:block; border-radius:12px; }
+ .lift p + p, .journal-entry .next { margin-top:16px; }
+ .journal-entry .next { font-size:15px; color:var(--muted); }
+ #lift-kindly { scroll-margin-top:100px; }
+ @media(max-width:600px) {
+   .lift { grid-template-columns:1fr; gap:16px; }
+   .lift video { max-width:248px; margin:auto; }
+ }
  .now-journal { margin-top:38px; }
  .journal-entry { position:relative; padding:0 0 26px 30px; border-left:1px solid var(--line-strong); margin-left:16px; }
  .journal-entry:last-child { border-color:transparent; }
